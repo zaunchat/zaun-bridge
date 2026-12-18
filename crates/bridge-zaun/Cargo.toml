@@ -1,0 +1,19 @@
+[package]
+name = "bridge-zaun"
+description = "The bridge's Zaun side, over zaun-client as a member"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+bridge-core.workspace = true
+async-trait.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zaun-client.workspace = true
+
+[lints]
+workspace = true

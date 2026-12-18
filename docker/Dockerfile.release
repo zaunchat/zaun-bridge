@@ -1,0 +1,12 @@
+# The release image: the binary the release workflow built for this architecture (copied into
+# the build context as ./zaun-bridge), on Debian. See ../Dockerfile to build from source.
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 --home /data bridge
+COPY zaun-bridge /usr/local/bin/zaun-bridge
+USER bridge
+WORKDIR /data
+VOLUME /data
+ENV ZAUN_BRIDGE_CONFIG=/data/zaun-bridge.toml
+ENTRYPOINT ["tini", "--", "zaun-bridge"]
+CMD ["run"]

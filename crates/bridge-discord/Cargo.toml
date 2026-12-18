@@ -1,0 +1,20 @@
+[package]
+name = "bridge-discord"
+description = "The bridge's Discord side: the gateway in, webhooks out"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+bridge-core.workspace = true
+async-trait.workspace = true
+anyhow.workspace = true
+reqwest.workspace = true
+serenity.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

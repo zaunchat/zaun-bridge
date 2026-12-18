@@ -1,0 +1,51 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "AGPL-3.0-only"
+repository = "https://github.com/zaunchat/zaun-bridge"
+
+[workspace.dependencies]
+bridge-core = { path = "crates/bridge-core" }
+bridge-store = { path = "crates/bridge-store" }
+bridge-zaun = { path = "crates/bridge-zaun" }
+bridge-discord = { path = "crates/bridge-discord" }
+bridge-telegram = { path = "crates/bridge-telegram" }
+
+# zaun-client is AGPL-3.0-only, so this repo is too.
+zaun-client = { git = "https://github.com/zaunchat/zaun-client.git", tag = "zaun-v0.16.0" }
+serenity = { version = "0.12.5", default-features = false, features = ["builder", "cache", "client", "gateway", "http", "model", "rustls_backend"] }
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "sync", "time", "signal"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "rustls"] }
+# The same rusqlite as zaun-client: libsqlite3-sys links one sqlite3 per build.
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+async-trait = "0.1"
+futures = "0.3"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+
+# zaun-client 0.16.0 runs OpenMLS with zaun-community's vendored, patched openmls_traits. Cargo
+# never applies a dependency's [patch] tables, so this repeats zaun-client's, at the
+# zaun-community commit its `zaun` crate pins. Keep it in step with each zaun-client bump.
+[patch.crates-io]
+openmls_traits = { git = "https://github.com/zaunchat/zaun-community", rev = "3ee4da5d105ffae69f74ab4121a1ac538976e5cc" }
+openmls_sqlite_storage = { git = "https://github.com/zaunchat/zaun-community", rev = "3ee4da5d105ffae69f74ab4121a1ac538976e5cc" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }

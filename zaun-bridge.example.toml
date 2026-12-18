@@ -1,0 +1,38 @@
+# zaun-bridge's config. Copy it to zaun-bridge.toml and fill it in.
+# Secrets never go in this file: each is read from the environment variable named here.
+
+# The message map: which copy of a message is where (SQLite). Relative to this file.
+store = "data/bridge.sqlite3"
+# How long edits, deletes and replies keep finding a message's copies.
+retention_days = 30
+# Files larger than this aren't copied (Discord takes 10 MB a message, Telegram's bots
+# download 20 MB and upload 50 MB).
+max_file_mb = 25
+
+[zaun]
+# zaun-client's store and community keys. Back it up: it is the bridge's identity.
+data_dir = "data/zaun"
+passphrase_env = "ZAUN_BRIDGE_PASSPHRASE"
+display_name = "Bridge"
+# relays = ["smp://…"]   # SimpleX relays of your own, instead of the defaults
+
+[discord]
+token_env = "DISCORD_TOKEN"
+# Bridge other bots' and webhooks' messages too.
+bridge_bots = false
+
+[telegram]
+token_env = "TELEGRAM_TOKEN"
+
+# Each link is a set of rooms that share their messages: anything posted in one is copied
+# to all the others. A room belongs to one link.
+#   zaun:<community>/<channel>   from `zaun-bridge rooms`
+#   discord:<channel id>         Developer Mode on, then right-click the channel → Copy Channel ID
+#   telegram:<chat id>           negative for groups, e.g. -1001234567890
+[[link]]
+name = "general"
+rooms = [
+  "zaun:Community_Id_From_Rooms/Channel_Id_From_Rooms",
+  "discord:123456789012345678",
+  "telegram:-1001234567890",
+]

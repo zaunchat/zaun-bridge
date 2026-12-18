@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    # zaun-client (a git tag) and its [patch.crates-io] move together, by hand.
+    ignore:
+      - dependency-name: zaun-client
+      - dependency-name: openmls_traits
+      - dependency-name: openmls_sqlite_storage
+    groups:
+      cargo:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories: ["/", "/docker"]
+    schedule:
+      interval: weekly

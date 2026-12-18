@@ -1,0 +1,20 @@
+[package]
+name = "bridge-core"
+description = "The bridge's platform-neutral model, text helpers and router"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+bridge-store.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true
