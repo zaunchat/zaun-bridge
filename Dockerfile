@@ -3,7 +3,7 @@
 #   docker build -t zaun-bridge .
 #   docker run -d --name zaun-bridge -v "$PWD/data:/data" --env-file .env zaun-bridge
 # /data holds zaun-bridge.toml, the message map and zaun-client's store.
-FROM rust:1.99.1-trixie AS build
+FROM rust:1.100.1-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends cmake clang && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY . .
